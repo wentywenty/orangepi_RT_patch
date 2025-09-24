@@ -3570,7 +3570,7 @@ diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/8250/8250_
 index acf578aa9930..17b3d57839ae 100644
 --- a/drivers/tty/serial/8250/8250_port.c
 +++ b/drivers/tty/serial/8250/8250_port.c
-@@ -744,7 +744,7 @@ static void serial8250_set_sleep(struct uart_8250_port *p, int sleep)
+@@ -752,7 +752,7 @@
  			serial_out(p, UART_EFR, UART_EFR_ECB);
  			serial_out(p, UART_LCR, 0);
  		}
@@ -3579,7 +3579,7 @@ index acf578aa9930..17b3d57839ae 100644
  		if (p->capabilities & UART_CAP_EFR) {
  			serial_out(p, UART_LCR, UART_LCR_CONF_MODE_B);
  			serial_out(p, UART_EFR, efr);
-@@ -755,12 +755,29 @@ static void serial8250_set_sleep(struct uart_8250_port *p, int sleep)
+@@ -763,12 +763,29 @@
  	serial8250_rpm_put(p);
  }
  
@@ -3613,7 +3613,7 @@ index acf578aa9930..17b3d57839ae 100644
  }
  
  #ifdef CONFIG_SERIAL_8250_RSA
-@@ -1026,8 +1043,11 @@ static int broken_efr(struct uart_8250_port *up)
+@@ -1034,8 +1051,11 @@
   */
  static void autoconfig_16550a(struct uart_8250_port *up)
  {
@@ -3625,7 +3625,7 @@ index acf578aa9930..17b3d57839ae 100644
  
  	up->port.type = PORT_16550A;
  	up->capabilities |= UART_CAP_FIFO;
-@@ -1139,6 +1159,11 @@ static void autoconfig_16550a(struct uart_8250_port *up)
+@@ -1147,6 +1167,11 @@
  		return;
  	}
  
@@ -3637,7 +3637,7 @@ index acf578aa9930..17b3d57839ae 100644
  	/*
  	 * Try writing and reading the UART_IER_UUE bit (b6).
  	 * If it works, this is probably one of the Xscale platform's
-@@ -1174,6 +1199,9 @@ static void autoconfig_16550a(struct uart_8250_port *up)
+@@ -1182,6 +1207,9 @@
  	}
  	serial_out(up, UART_IER, iersave);
  
@@ -3647,7 +3647,7 @@ index acf578aa9930..17b3d57839ae 100644
  	/*
  	 * We distinguish between 16550A and U6 16550A by counting
  	 * how many bytes are in the FIFO.
-@@ -1196,8 +1224,10 @@ static void autoconfig(struct uart_8250_port *up)
+@@ -1204,8 +1232,10 @@
  	unsigned char status1, scratch, scratch2, scratch3;
  	unsigned char save_lcr, save_mcr;
  	struct uart_port *port = &up->port;
@@ -3658,7 +3658,7 @@ index acf578aa9930..17b3d57839ae 100644
  
  	if (!port->iobase && !port->mapbase && !port->membase)
  		return;
-@@ -1215,6 +1245,11 @@ static void autoconfig(struct uart_8250_port *up)
+@@ -1223,6 +1253,11 @@
  	up->bugs = 0;
  
  	if (!(port->flags & UPF_BUGGY_UART)) {
@@ -3670,7 +3670,7 @@ index acf578aa9930..17b3d57839ae 100644
  		/*
  		 * Do a simple existence test first; if we fail this,
  		 * there's no point trying anything else.
-@@ -1244,6 +1279,10 @@ static void autoconfig(struct uart_8250_port *up)
+@@ -1252,6 +1287,10 @@
  #endif
  		scratch3 = serial_in(up, UART_IER) & 0x0f;
  		serial_out(up, UART_IER, scratch);
@@ -3681,7 +3681,7 @@ index acf578aa9930..17b3d57839ae 100644
  		if (scratch2 != 0 || scratch3 != 0x0F) {
  			/*
  			 * We failed; there's nothing here
-@@ -1367,7 +1406,9 @@ static void autoconfig_irq(struct uart_8250_port *up)
+@@ -1375,7 +1414,9 @@
  	unsigned char save_mcr, save_ier;
  	unsigned char save_ICP = 0;
  	unsigned int ICP = 0;
@@ -3691,7 +3691,7 @@ index acf578aa9930..17b3d57839ae 100644
  	int irq;
  
  	if (port->flags & UPF_FOURPORT) {
-@@ -1377,8 +1418,12 @@ static void autoconfig_irq(struct uart_8250_port *up)
+@@ -1385,8 +1426,12 @@
  		inb_p(ICP);
  	}
  
@@ -3705,7 +3705,7 @@ index acf578aa9930..17b3d57839ae 100644
  
  	/* forget possible initially masked and pending IRQ */
  	probe_irq_off(probe_irq_on());
-@@ -1410,8 +1455,10 @@ static void autoconfig_irq(struct uart_8250_port *up)
+@@ -1418,8 +1463,10 @@
  	if (port->flags & UPF_FOURPORT)
  		outb_p(save_ICP, ICP);
  
@@ -3717,7 +3717,7 @@ index acf578aa9930..17b3d57839ae 100644
  
  	port->irq = (irq > 0) ? irq : 0;
  }
-@@ -1424,7 +1471,7 @@ static void serial8250_stop_rx(struct uart_port *port)
+@@ -1432,7 +1479,7 @@
  
  	up->ier &= ~(UART_IER_RLSI | UART_IER_RDI);
  	up->port.read_status_mask &= ~UART_LSR_DR;
@@ -3726,7 +3726,7 @@ index acf578aa9930..17b3d57839ae 100644
  
  	serial8250_rpm_put(up);
  }
-@@ -1454,7 +1501,7 @@ void serial8250_em485_stop_tx(struct uart_8250_port *p)
+@@ -1462,7 +1509,7 @@
  		serial8250_clear_and_reinit_fifos(p);
  
  		p->ier |= UART_IER_RLSI | UART_IER_RDI;
@@ -3735,7 +3735,7 @@ index acf578aa9930..17b3d57839ae 100644
  	}
  }
  EXPORT_SYMBOL_GPL(serial8250_em485_stop_tx);
-@@ -1703,7 +1750,7 @@ static void serial8250_disable_ms(struct uart_port *port)
+@@ -1716,7 +1763,7 @@
  	mctrl_gpio_disable_ms(up->gpios);
  
  	up->ier &= ~UART_IER_MSI;
@@ -3744,7 +3744,7 @@ index acf578aa9930..17b3d57839ae 100644
  }
  
  static void serial8250_enable_ms(struct uart_port *port)
-@@ -1719,7 +1766,7 @@ static void serial8250_enable_ms(struct uart_port *port)
+@@ -1732,7 +1779,7 @@
  	up->ier |= UART_IER_MSI;
  
  	serial8250_rpm_get(up);
@@ -3753,7 +3753,7 @@ index acf578aa9930..17b3d57839ae 100644
  	serial8250_rpm_put(up);
  }
  
-@@ -2171,8 +2218,7 @@ static void serial8250_put_poll_char(struct uart_port *port,
+@@ -2227,8 +2274,7 @@
  	/*
  	 *	First save the IER then disable the interrupts
  	 */
@@ -3763,7 +3763,7 @@ index acf578aa9930..17b3d57839ae 100644
  
  	wait_for_xmitr(up, UART_LSR_BOTH_EMPTY);
  	/*
-@@ -2185,7 +2231,7 @@ static void serial8250_put_poll_char(struct uart_port *port,
+@@ -2241,7 +2287,7 @@
  	 *	and restore the IER
  	 */
  	wait_for_xmitr(up, UART_LSR_BOTH_EMPTY);
@@ -3772,7 +3772,7 @@ index acf578aa9930..17b3d57839ae 100644
  	serial8250_rpm_put(up);
  }
  
-@@ -2194,8 +2240,10 @@ static void serial8250_put_poll_char(struct uart_port *port,
+@@ -2250,8 +2296,10 @@
  int serial8250_do_startup(struct uart_port *port)
  {
  	struct uart_8250_port *up = up_to_u8250p(port);
@@ -3783,7 +3783,7 @@ index acf578aa9930..17b3d57839ae 100644
  	int retval;
  	u16 lsr;
  
-@@ -2216,7 +2264,7 @@ int serial8250_do_startup(struct uart_port *port)
+@@ -2272,7 +2320,7 @@
  		up->acr = 0;
  		serial_port_out(port, UART_LCR, UART_LCR_CONF_MODE_B);
  		serial_port_out(port, UART_EFR, UART_EFR_ECB);
@@ -3792,7 +3792,7 @@ index acf578aa9930..17b3d57839ae 100644
  		serial_port_out(port, UART_LCR, 0);
  		serial_icr_write(up, UART_CSR, 0); /* Reset the UART */
  		serial_port_out(port, UART_LCR, UART_LCR_CONF_MODE_B);
-@@ -2226,7 +2274,7 @@ int serial8250_do_startup(struct uart_port *port)
+@@ -2282,7 +2330,7 @@
  
  	if (port->type == PORT_DA830) {
  		/* Reset the port */
@@ -3801,7 +3801,7 @@ index acf578aa9930..17b3d57839ae 100644
  		serial_port_out(port, UART_DA830_PWREMU_MGMT, 0);
  		mdelay(10);
  
-@@ -2325,6 +2373,8 @@ int serial8250_do_startup(struct uart_port *port)
+@@ -2381,6 +2429,8 @@
  	if (retval)
  		goto out;
  
@@ -3810,7 +3810,7 @@ index acf578aa9930..17b3d57839ae 100644
  	if (port->irq && !(up->port.flags & UPF_NO_THRE_TEST)) {
  		unsigned char iir1;
  
-@@ -2341,6 +2391,9 @@ int serial8250_do_startup(struct uart_port *port)
+@@ -2397,6 +2447,9 @@
  		 */
  		spin_lock_irqsave(&port->lock, flags);
  
@@ -3820,7 +3820,7 @@ index acf578aa9930..17b3d57839ae 100644
  		wait_for_xmitr(up, UART_LSR_THRE);
  		serial_port_out_sync(port, UART_IER, UART_IER_THRI);
  		udelay(1); /* allow THRE to set */
-@@ -2351,6 +2404,9 @@ int serial8250_do_startup(struct uart_port *port)
+@@ -2407,6 +2460,9 @@
  		iir = serial_port_in(port, UART_IIR);
  		serial_port_out(port, UART_IER, 0);
  
@@ -3830,7 +3830,7 @@ index acf578aa9930..17b3d57839ae 100644
  		spin_unlock_irqrestore(&port->lock, flags);
  
  		if (port->irqflags & IRQF_SHARED)
-@@ -2405,10 +2461,14 @@ int serial8250_do_startup(struct uart_port *port)
+@@ -2461,10 +2517,14 @@
  	 * Do a quick test to see if we receive an interrupt when we enable
  	 * the TX irq.
  	 */
@@ -3845,7 +3845,7 @@ index acf578aa9930..17b3d57839ae 100644
  
  	if (lsr & UART_LSR_TEMT && iir & UART_IIR_NO_INT) {
  		if (!(up->bugs & UART_BUG_TXEN)) {
-@@ -2440,7 +2500,7 @@ int serial8250_do_startup(struct uart_port *port)
+@@ -2496,7 +2556,7 @@
  	if (up->dma) {
  		const char *msg = NULL;
  
@@ -3853,8 +3853,8 @@ index acf578aa9930..17b3d57839ae 100644
 +		if (is_console)
  			msg = "forbid DMA for kernel console";
  		else if (serial8250_request_dma(up))
- 			msg = "failed to request DMA";
-@@ -2491,7 +2551,7 @@ void serial8250_do_shutdown(struct uart_port *port)
+ #ifdef CONFIG_ARCH_ROCKCHIP
+@@ -2551,7 +2611,7 @@
  	 */
  	spin_lock_irqsave(&port->lock, flags);
  	up->ier = 0;
@@ -3863,175 +3863,16 @@ index acf578aa9930..17b3d57839ae 100644
  	spin_unlock_irqrestore(&port->lock, flags);
  
  	synchronize_irq(port->irq);
-@@ -2853,7 +2913,7 @@ serial8250_do_set_termios(struct uart_port *port, struct ktermios *termios,
-		          const struct ktermios *old)
- {
-	struct uart_8250_port *up = up_to_u8250p(port);
-	unsigned char cval;
-	unsigned long flags;
-	unsigned int baud, quot, frac = 0;
-
-	if (up->capabilities & UART_CAP_MINI) {
-		termios->c_cflag &= ~(CSTOPB | PARENB | PARODD | CMSPAR);
-		if ((termios->c_cflag & CSIZE) == CS5 ||
-		    (termios->c_cflag & CSIZE) == CS6)
-			termios->c_cflag = (termios->c_cflag & ~CSIZE) | CS7;
-	}
-	cval = serial8250_compute_lcr(up, termios->c_cflag);
-
-	baud = serial8250_get_baud_rate(port, termios, old);
-	quot = serial8250_get_divisor(port, baud, &frac);
-
-	/*
-	 * Ok, we're now changing the port state.  Do it with
-	 * interrupts disabled.
-	 */
-	serial8250_rpm_get(up);
-	spin_lock_irqsave(&port->lock, flags);
-
-	up->lcr = cval;					/* Save computed LCR */
-
-	if (up->capabilities & UART_CAP_FIFO && port->fifosize > 1) {
-		if (baud < 2400 && !up->dma) {
-			up->fcr &= ~UART_FCR_TRIGGER_MASK;
-			up->fcr |= UART_FCR_TRIGGER_1;
-		}
-	}
-
-	/*
-	 * MCR-based auto flow control.  When AFE is enabled, RTS will be
-	 * deasserted when the receive FIFO contains more characters than
-	 * the trigger, or the MCR RTS bit is cleared.
-	 */
-	if (up->capabilities & UART_CAP_AFE) {
-		up->mcr &= ~UART_MCR_AFE;
-		if (termios->c_cflag & CRTSCTS)
-			up->mcr |= UART_MCR_AFE;
-	}
-
-	/*
-	 * Update the per-port timeout.
-	 */
-	uart_update_timeout(port, termios->c_cflag, baud);
-
-	port->read_status_mask = UART_LSR_OE | UART_LSR_THRE | UART_LSR_DR;
-	if (termios->c_iflag & INPCK)
-		port->read_status_mask |= UART_LSR_FE | UART_LSR_PE;
-	if (termios->c_iflag & (IGNBRK | BRKINT | PARMRK))
-		port->read_status_mask |= UART_LSR_BI;
-
-	/*
-	 * Characters to ignore
-	 */
-	port->ignore_status_mask = 0;
-	if (termios->c_iflag & IGNPAR)
-		port->ignore_status_mask |= UART_LSR_PE | UART_LSR_FE;
-	if (termios->c_iflag & IGNBRK) {
-		port->ignore_status_mask |= UART_LSR_BI;
-		/*
-		 * If we're ignoring parity and break indicators,
-		 * ignore overruns too (for real raw support).
-		 */
-		if (termios->c_iflag & IGNPAR)
-			port->ignore_status_mask |= UART_LSR_OE;
-	}
-
-	/*
-	 * ignore all characters if CREAD is not set
-	 */
-	if ((termios->c_cflag & CREAD) == 0)
-		port->ignore_status_mask |= UART_LSR_DR;
-
- #ifndef CONFIG_ARCH_ROCKCHIP
-	/*
-	 * CTS flow control flag and modem status interrupts
-	 */
-	up->ier &= ~UART_IER_MSI;
-	if (!(up->bugs & UART_BUG_NOMSR) &&
-			UART_ENABLE_MS(&up->port, termios->c_cflag))
-		up->ier |= UART_IER_MSI;
-	if (up->capabilities & UART_CAP_UUE)
-		up->ier |= UART_IER_UUE;
-	if (up->capabilities & UART_CAP_RTOIE)
-		up->ier |= UART_IER_RTOIE;
-
+@@ -2927,7 +2987,7 @@
+ 	if (up->capabilities & UART_CAP_RTOIE)
+ 		up->ier |= UART_IER_RTOIE;
+ 
 -	serial_port_out(port, UART_IER, up->ier);
 +	serial8250_set_IER(up, up->ier);
  #endif
-
-	if (up->capabilities & UART_CAP_EFR) {
-		unsigned char efr = 0;
-		/*
-		 * TI16C752/Startech hardware flow control.  FIXME:
-		 * - TI16C752 requires control thresholds to be set.
-		 * - UART_MCR_RTS is ineffective if auto-RTS mode is enabled.
-		 */
-		if (termios->c_cflag & CRTSCTS)
-			efr |= UART_EFR_CTS;
-
-		serial_port_out(port, UART_LCR, UART_LCR_CONF_MODE_B);
-		if (port->flags & UPF_EXAR_EFR)
-			serial_port_out(port, UART_XR_EFR, efr);
-		else
-			serial_port_out(port, UART_EFR, efr);
-	}
-
- #ifdef CONFIG_ARCH_ROCKCHIP
-	/* Reset uart to make sure it is idle, then set baud rate */
-	serial_port_out(port, 0x88 >> 2, 0x7);
- #endif
-	serial8250_set_divisor(port, baud, quot, frac);
-
- #ifdef CONFIG_ARCH_ROCKCHIP
-	up->fcr = UART_FCR_ENABLE_FIFO | UART_FCR_T_TRIG_10 | UART_FCR_R_TRIG_10;
-	/*
-	 * LCR DLAB must be set to enable 64-byte FIFO mode. If the FCR
-	 * is written without DLAB set, this mode will be disabled.
-	 */
-	if (port->type == PORT_16750) {
-		serial_port_out(port, UART_FCR, up->fcr);
-		serial_port_out(port, UART_LCR, up->lcr);	/* reset DLAB */
-	}
- #else
-	/*
-	 * LCR DLAB must be set to enable 64-byte FIFO mode. If the FCR
-	 * is written without DLAB set, this mode will be disabled.
-	 */
-	if (port->type == PORT_16750)
-		serial_port_out(port, UART_FCR, up->fcr);
-
-	serial_port_out(port, UART_LCR, up->lcr);	/* reset DLAB */
- #endif
-	if (port->type != PORT_16750) {
-		/* emulated UARTs (Lucent Venus 167x) need two steps */
-		if (up->fcr & UART_FCR_ENABLE_FIFO)
-			serial_port_out(port, UART_FCR, UART_FCR_ENABLE_FIFO);
-		serial_port_out(port, UART_FCR, up->fcr);	/* set fcr */
-	}
-	serial8250_set_mctrl(port, port->mctrl);
- #ifdef CONFIG_ARCH_ROCKCHIP
-	/*
-	 * CTS flow control flag and modem status interrupts
-	 */
-	up->ier &= ~UART_IER_MSI;
-	if (!(up->bugs & UART_BUG_NOMSR) &&
-			UART_ENABLE_MS(&up->port, termios->c_cflag))
-		up->ier |= UART_IER_MSI;
-	if (up->capabilities & UART_CAP_UUE)
-		up->ier |= UART_IER_UUE;
-	if (up->capabilities & UART_CAP_RTOIE)
-		up->ier |= UART_IER_RTOIE;
-
--	serial_port_out(port, UART_IER, up->ier);
-+	serial8250_set_IER(up, up->ier);
- #endif
-	spin_unlock_irqrestore(&port->lock, flags);
-	serial8250_rpm_put(up);
-
-	/* Don't rewrite B0 */
-	if (tty_termios_baud_rate(termios))
-		tty_termios_encode_baud_rate(termios, baud, baud);
-@@ -3317,7 +3377,7 @@ EXPORT_SYMBOL_GPL(serial8250_set_defaults);
+ 
+ 	if (up->capabilities & UART_CAP_EFR) {
+@@ -3423,7 +3483,7 @@
  
  #ifdef CONFIG_SERIAL_8250_CONSOLE
  
@@ -4040,7 +3881,7 @@ index acf578aa9930..17b3d57839ae 100644
  {
  	struct uart_8250_port *up = up_to_u8250p(port);
  
-@@ -3325,6 +3385,18 @@ static void serial8250_console_putchar(struct uart_port *port, unsigned char ch)
+@@ -3431,6 +3491,18 @@
  	serial_port_out(port, UART_TX, ch);
  }
  
@@ -4059,7 +3900,7 @@ index acf578aa9930..17b3d57839ae 100644
  /*
   *	Restore serial console when h/w power-off detected
   */
-@@ -3351,6 +3423,32 @@ static void serial8250_console_restore(struct uart_8250_port *up)
+@@ -3457,6 +3529,32 @@
  	serial8250_out_MCR(up, up->mcr | UART_MCR_DTR | UART_MCR_RTS);
  }
  
@@ -4092,7 +3933,7 @@ index acf578aa9930..17b3d57839ae 100644
  /*
   * Print a string to the serial port using the device FIFO
   *
-@@ -3396,20 +3494,15 @@ void serial8250_console_write(struct uart_8250_port *up, const char *s,
+@@ -3502,20 +3600,15 @@
  	struct uart_port *port = &up->port;
  	unsigned long flags;
  	unsigned int ier, use_fifo;
@@ -4115,7 +3956,7 @@ index acf578aa9930..17b3d57839ae 100644
  
  	/* check scratch reg to see if port powered off during system sleep */
  	if (up->canary && (up->canary != serial_port_in(port, UART_SCR))) {
-@@ -3443,10 +3536,12 @@ void serial8250_console_write(struct uart_8250_port *up, const char *s,
+@@ -3549,10 +3642,12 @@
  		 */
  		!(up->port.flags & UPF_CONS_FLOW);
  
@@ -4128,7 +3969,7 @@ index acf578aa9930..17b3d57839ae 100644
  
  	/*
  	 *	Finally, wait for transmitter to become empty
-@@ -3459,8 +3554,7 @@ void serial8250_console_write(struct uart_8250_port *up, const char *s,
+@@ -3565,8 +3660,7 @@
  		if (em485->tx_stopped)
  			up->rs485_stop_tx(up);
  	}
@@ -4138,7 +3979,7 @@ index acf578aa9930..17b3d57839ae 100644
  
  	/*
  	 *	The receive handling will happen properly because the
-@@ -3472,8 +3566,7 @@ void serial8250_console_write(struct uart_8250_port *up, const char *s,
+@@ -3578,8 +3672,7 @@
  	if (up->msr_saved_flags)
  		serial8250_modem_status(up);
  
@@ -4148,7 +3989,7 @@ index acf578aa9930..17b3d57839ae 100644
  }
  
  static unsigned int probe_baud(struct uart_port *port)
-@@ -3493,6 +3586,7 @@ static unsigned int probe_baud(struct uart_port *port)
+@@ -3599,6 +3692,7 @@
  
  int serial8250_console_setup(struct uart_port *port, char *options, bool probe)
  {
@@ -4156,7 +3997,7 @@ index acf578aa9930..17b3d57839ae 100644
  	int baud = 9600;
  	int bits = 8;
  	int parity = 'n';
-@@ -3502,6 +3596,8 @@ int serial8250_console_setup(struct uart_port *port, char *options, bool probe)
+@@ -3608,6 +3702,8 @@
  	if (!port->iobase && !port->membase)
  		return -ENODEV;
  
